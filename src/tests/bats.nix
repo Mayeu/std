@@ -23,6 +23,10 @@ in {
     (nixpkgs.callPackage (self + /src/lib/cfg/checks/history-check.nix) {})
   ] {};
 
+  commit-check = suite "commit-check" [
+    (nixpkgs.callPackage (self + /src/lib/cfg/checks/commit-check.nix) {})
+  ] {};
+
   lefthook = let
     lefthook = mkNixago (pebble "lefthook") {};
   in
