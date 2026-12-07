@@ -5,6 +5,11 @@ let
 
   l = inputs.nixpkgs.lib // builtins;
 
+  # The pebbles that each devshell loads, see the doc of each pebble.
+  defaultPebbles = {
+    codingstandards = true;
+  };
+
   pkgs = import inputs.nixpkgs {
     inherit (inputs.nixpkgs) system;
     overlays = [devshell.overlays.default];
@@ -22,8 +27,25 @@ in
         options.nixago = mkOption {
           type = types.listOf types.attrs;
           default = [];
-          apply = x: l.catAttrs "__passthru" x;
+          # A default pebble follows the repo pebbles, unless a repo pebble
+          # writes the same file.
+          apply = x: let
+            repo = l.catAttrs "__passthru" x;
+            outputs = l.map (p: p.output) repo;
+            defaults =
+              l.filter (p: !(l.elem p.output outputs))
+              (l.map (n: (cell.dev.mkNixago cell.cfg.${n}).__passthru)
+                (l.attrNames (l.filterAttrs (_: on: on) cfg.nixagoDefaults)));
+          in
+            repo ++ defaults;
           description = "List of `std` Nixago pebbles to load";
+        };
+
+        options.nixagoDefaults = mkOption {
+          type = types.attrsOf types.bool;
+          default = {};
+          apply = x: defaultPebbles // x;
+          description = "The `std` Nixago pebbles that each devshell loads. Set one to `false` to turn it off.";
         };
 
         config = let
@@ -87,3 +109,5 @@ in
       // {
         shellHook = rootPrelude + shell.drvAttrs.shellHook + rootEpilogue;
       })
+    # The evaluated devshell config, as devshell gives it in passthru.
+    // {inherit (shell) config;}

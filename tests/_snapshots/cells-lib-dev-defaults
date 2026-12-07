@@ -1,0 +1,33 @@
+#pretty
+{
+  instance = [
+    {
+      output = "CODING_STANDARDS.md";
+      sections = [
+        "Git history"
+        "Nix"
+      ];
+    }
+  ];
+  none = [
+    {
+      output = "CODING_STANDARDS.md";
+      sections = [
+        "Git history"
+      ];
+    }
+  ];
+  off = [ ];
+  repo = [
+    {
+      output = ".editorconfig";
+      sections = [ ];
+    }
+    {
+      output = "CODING_STANDARDS.md";
+      sections = [
+        "Git history"
+      ];
+    }
+  ];
+}

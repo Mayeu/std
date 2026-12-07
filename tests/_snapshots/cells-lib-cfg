@@ -1,6 +1,7 @@
 #pretty
 {
   adrgen = <derivation adrgen.config.yml>;
+  codingstandards = <derivation CODING_STANDARDS.md>;
   cog = <derivation cog.toml>;
   conform = <derivation conform.yaml>;
   editorconfig = <derivation editorconfig>;
