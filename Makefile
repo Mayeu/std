@@ -2,6 +2,8 @@ root = $(shell git rev-parse --show-toplevel)
 SYSTEM := $(shell nix eval --impure --raw --expr 'builtins.currentSystem')
 LINUX := x86_64-linux
 DARWIN := aarch64-darwin
+# build-checks <system>: builds each target of checks.<system> (see dogfood.nix).
+build-checks = nix build $$(nix eval --raw '.\#checks.$(1)' --apply 'cs: toString (map (c: ".\#checks.$(1).$${c}") (builtins.attrNames cs))') --no-link
 
 .PHONY: fmt
 fmt:
@@ -26,15 +28,15 @@ ci-sync:
 
 ci-checks:
 	@echo "=== Running checks ==="
-	nix build .#checks.$(SYSTEM) --no-link
+	$(call build-checks,$(SYSTEM))
 
 ci-checks-all: ci-checks-linux ci-checks-darwin
 ci-checks-linux:
 	@echo "=== Running checks (linux) ==="
-	nix build .#checks.$(LINUX) --no-link
+	$(call build-checks,$(LINUX))
 ci-checks-darwin:
 	@echo "=== Running checks (darwin) ==="
-	nix build .#checks.$(DARWIN) --no-link
+	$(call build-checks,$(DARWIN))
 
 ci-cli:
 	@echo "=== Building CLI ==="

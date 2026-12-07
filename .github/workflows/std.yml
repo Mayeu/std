@@ -72,3 +72,18 @@ jobs:
         run: ./.github/workflows/update-subflake.sh
       # - uses: DeterminateSystems/magic-nix-cache-action@main
       - uses: divnix/std-action/run@main
+
+  bats:
+    needs: discover
+    if: fromJSON(needs.discover.outputs.hits).bats.build != '{}'
+    strategy:
+      matrix:
+        target: ${{ fromJSON(needs.discover.outputs.hits).bats.build }}
+    name: ${{ matrix.target.jobName }}
+    runs-on: ${{ inputs.runs-on }}
+    steps:
+      - uses: nixbuild/nix-quick-install-action@v32
+      - uses: actions/checkout@v3
+      - name: Update subflake references
+        run: ./.github/workflows/update-subflake.sh
+      - uses: divnix/std-action/run@main
