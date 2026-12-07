@@ -1,7 +1,7 @@
 # std-history-check: fail when a branch is not ready to push.
 #
 #   std-history-check [<base> [<tip>]]
-#   std-history-check --pre-push [<base>]
+#   std-history-check --pre-push [<base> | <remote> <url>]
 #
 # It checks the commits of <tip> (default HEAD) that are not in <base>
 # (default origin/main), and fails when:
@@ -13,10 +13,12 @@
 #
 # --pre-push reads the ref lines of a git pre-push hook on stdin, and checks
 # the tip of each pushed branch. It skips a delete and a non-branch ref (a
-# tag, a note).
+# tag, a note). A git pre-push hook gives <remote> <url> as args: a <remote>
+# takes the base <remote>/HEAD (the default branch of the remote, for example
+# origin/main), or <remote>/main when the clone has no <remote>/HEAD.
 
 name=std-history-check
-usage="std-history-check [<base> [<tip>]] | --pre-push [<base>]"
+usage="std-history-check [<base> [<tip>]] | --pre-push [<base> | <remote> <url>]"
 
 # check <base> <tip> [<label>]: prints each problem of <tip>, and returns 1
 # when it finds one.
@@ -57,8 +59,19 @@ pre_push() {
   return "$failed"
 }
 
+# pre_push_base [<base> | <remote>]: prints the base ref of the --pre-push
+# check.
+pre_push_base() {
+  local arg=${1:-origin/main}
+  if git remote | grep -qxF -- "$arg"; then
+    git rev-parse -q --verify --abbrev-ref "$arg/HEAD" || echo "$arg/main"
+  else
+    echo "$arg"
+  fi
+}
+
 if [ "${1:-}" = --pre-push ]; then
-  pre_push "${2:-origin/main}"
+  pre_push "$(pre_push_base "${2:-}")"
   exit
 fi
 parse_args "$@"
