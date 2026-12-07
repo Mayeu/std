@@ -592,9 +592,9 @@ in {
         - Make one commit for each logical change, with a Conventional Commit message.
         - Fold a fix into the commit that it fixes: `git commit --fixup &lt;sha&gt;`, then
           `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash origin/main`.
-        - Make no merge commit. A branch has a linear history.
-        - Rebase the branch on `origin/main` before each push.
-        - Push with `--force-with-lease` after a rewrite of the history.
+        - Keep the history of a branch linear: rebase it on `origin/main` before
+          each push, and make no merge commit.
+        - After a rebase, push with `--force-with-lease`.
       '';
     };
   };
