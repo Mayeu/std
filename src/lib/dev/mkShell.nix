@@ -78,7 +78,9 @@ in
                 ++ (l.map (o: o.devshell) updated)
                 ++ [{startup.nixago-setup-hook = l.stringsWithDeps.noDepEntry (nixago.lib.makeAll updated).shellHook;}]
               );
-            packages = l.concatMap (o: o.packages) updated;
+            # The nixago hook of a copy-mode pebble runs `cmp`, and a CI
+            # runner can lack it.
+            packages = [pkgs.diffutils] ++ l.concatMap (o: o.packages) updated;
             commands = l.concatMap (o: o.commands) updated;
           };
       };
