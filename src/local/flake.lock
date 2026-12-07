@@ -347,13 +347,13 @@
         "yants": "yants"
       },
       "locked": {
-        "lastModified": 1778080118,
-        "narHash": "sha256-0rCmr48YeRoX3Jsv2CIDPfa5oSvjWZthk1viffUq6U8=",
-        "ref": "refs/heads/fix/entering-the-shell-should-create-dotfile-at-the-root",
-        "rev": "b695f4d6a7581d52141d073debe629e734b4a89d",
+        "lastModified": 1796684879,
+        "narHash": "sha256-YbZ0F8F4VG6NZibeJT6R3ns/IK/BvlpzE9B6oj8B0eE=",
+        "ref": "refs/heads/main",
+        "rev": "30b545defc8322abe2c249cfdfb53139ea52be13",
         "shallow": true,
         "type": "git",
-        "url": "file:///Users/m/code-des-autres/std/src/local/../.."
+        "url": "file:///Users/m/code/std/src/local/../.."
       },
       "original": {
         "path": "../../",
