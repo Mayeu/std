@@ -21,4 +21,5 @@ in {
   };
   # A repo turns a default pebble off.
   off = outputs {nixagoDefaults.codingstandards = false;};
+  offForgejo = outputs {nixagoDefaults.forgejochecks = false;};
 }

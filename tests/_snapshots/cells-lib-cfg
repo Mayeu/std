@@ -5,6 +5,7 @@
   cog = <derivation cog.toml>;
   conform = <derivation conform.yaml>;
   editorconfig = <derivation editorconfig>;
+  forgejochecks = <derivation std-checks.yml>;
   githubsettings = <derivation settings.yml>;
   just = <derivation Justfile>;
   lefthook = <derivation lefthook.yml>;

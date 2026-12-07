@@ -11,6 +11,8 @@ in
   mapAttrs (_: mkShell) rec {
     default = {...}: {
       name = "Standard";
+      # std runs its CI on GitHub Actions, not on Forgejo.
+      nixagoDefaults.forgejochecks = false;
       nixago = [
         configs.conform
         configs.treefmt

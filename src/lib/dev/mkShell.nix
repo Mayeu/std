@@ -8,6 +8,7 @@ let
   # The pebbles that each devshell loads, see the doc of each pebble.
   defaultPebbles = {
     codingstandards = true;
+    forgejochecks = true;
   };
 
   pkgs = import inputs.nixpkgs {
