@@ -6,9 +6,9 @@ in {
     commit-msg = {
       commands = {
         conform = {
-          # allow WIP, fixup!/squash! commits locally
+          # allow WIP, fixup!/squash!/amend! commits locally
           run = ''
-            [[ "$(head -n 1 {1})" =~ ^WIP(:.*)?$|^wip(:.*)?$|fixup\!.*|squash\!.* ]] ||
+            [[ "$(head -n 1 {1})" =~ ^WIP(:.*)?$|^wip(:.*)?$|fixup\!.*|squash\!.*|amend\!.* ]] ||
             ${lib.getExe nixpkgs.conform} enforce --commit-msg-file {1}'';
           skip = ["merge" "rebase"];
         };
