@@ -316,11 +316,18 @@ in
       (nixago "configs")
       (containers "containers")
       (namaka "checks" {ci.check = true;})
+      (installables "bats" {ci.build = true;})
     ];
   }
   {
     devShells = harvest inputs.self ["local" "shells"];
-    checks = harvest inputs.self ["tests" "checks" "snapshots" "check"];
+    # checks.&lt;system&gt;.snapshots is the namaka suite. Each target of the bats
+    # block is one more check.
+    checks = let
+      bats = harvest inputs.self ["tests" "bats"];
+    in
+      builtins.mapAttrs (system: snapshots: {inherit snapshots;} // bats.${system} or {})
+      (harvest inputs.self ["tests" "checks" "snapshots" "check"]);
   }
   (std.grow {
     inherit inputs;
