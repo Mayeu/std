@@ -8,6 +8,10 @@
         "Nix"
       ];
     }
+    {
+      output = ".forgejo/workflows/std-checks.yml";
+      sections = [ ];
+    }
   ];
   none = [
     {
@@ -16,8 +20,25 @@
         "Git history"
       ];
     }
+    {
+      output = ".forgejo/workflows/std-checks.yml";
+      sections = [ ];
+    }
   ];
-  off = [ ];
+  off = [
+    {
+      output = ".forgejo/workflows/std-checks.yml";
+      sections = [ ];
+    }
+  ];
+  offForgejo = [
+    {
+      output = "CODING_STANDARDS.md";
+      sections = [
+        "Git history"
+      ];
+    }
+  ];
   repo = [
     {
       output = ".editorconfig";
@@ -28,6 +49,10 @@
       sections = [
         "Git history"
       ];
+    }
+    {
+      output = ".forgejo/workflows/std-checks.yml";
+      sections = [ ];
     }
   ];
 }

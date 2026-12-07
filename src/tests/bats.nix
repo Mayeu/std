@@ -27,6 +27,14 @@ in {
     (nixpkgs.callPackage (self + /src/lib/cfg/checks/commit-check.nix) {})
   ] {};
 
+  forgejochecks = let
+    render = data: ((mkNixago (pebble "forgejochecks")) {inherit data;}).configFile;
+  in
+    suite "forgejochecks" ([nixpkgs.yq-go] ++ (pebble "forgejochecks").packages) {
+      WORKFLOW = render {};
+      WORKFLOW_SKIP = render {jobs.conform.skip = true;};
+    };
+
   lefthook = let
     lefthook = mkNixago (pebble "lefthook") {};
   in
