@@ -123,3 +123,17 @@ refs/tags/v1 $(git rev-parse v1) refs/tags/v1 $zero"
   [ "$status" -ne 0 ]
   [[ "$output" == *"fixup! feat: one"* ]]
 }
+
+@test "--pre-push takes the hook args <remote> <url> and gives the base ref of the remote" {
+  git remote set-head origin main
+  commit one "feat: one"
+  advance_main
+  git merge -q --no-edit origin/main
+  hook=$(git rev-parse --git-path hooks)/pre-push
+  printf '#!/bin/sh\nexec std-history-check --pre-push "$@"\n' >"$hook"
+  chmod +x "$hook"
+  run git push -q origin feat
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"merge commit"* ]]
+  [[ "$output" == *"Fix: git rebase origin/main "* ]]
+}
